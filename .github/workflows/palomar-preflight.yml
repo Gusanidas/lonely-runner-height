@@ -1,0 +1,28 @@
+# Palomar's own mechanical verification, run on GitHub's machines against the
+# pushed commit: source scan, build, Comparator, Lean's kernel and the
+# independent kernels. It is the same reusable workflow Palomar dispatches for
+# a submission, pinned to one commit of PalomarRegistry/PalomarSubmission.
+#
+# A pass here is advisory: it does not run the Challenge rendering or the
+# editorial review, and Palomar's own run uses a larger machine.
+name: Palomar mechanical preflight
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: lrheight0001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

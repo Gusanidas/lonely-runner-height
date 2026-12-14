@@ -1,0 +1,4 @@
+Research archive SHA-256 622fff0c0781f60da2ac19db85668fa33b98e8173cb53cf356359912b1f55670
+Verified 387 archive checksums and 352 replayed module names
+166 byte-identical modules, 186 matching after port reversal
+Archive comparison passed

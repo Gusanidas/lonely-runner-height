@@ -1,0 +1,137 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Subexponential height for checking the integer Lonely Runner Conjecture"
+  description: >-
+    With one of N runners at rest, take N-1 distinct positive integer speeds.
+    A weak cover means that at each time at least one runner is within 1/N
+    of the stationary runner, allowing equality. For all sufficiently large N,
+    assuming the conjecture at every smaller count, the largest speed divided
+    by the gcd of a weak cover is at most exp(O(N^(2/3) log^(4/3)(2N))).
+    Without smaller cases we prove a low-height majority theorem for weak
+    covers and a descent theorem for strict failures. We prove the equivalence
+    with finite tests above an explicit onset, retaining the smaller cases
+    below it, and prove the subexponential rate for the individual speed
+    cutoff. The onset is too large for practical computation. Alejandro
+    Alvarez directed this work with AI assistance from Claude and Codex.
+  authors: ["Alejandro Alvarez"]
+  responsible_maintainers: ["Alejandro Alvarez"]
+  license: "MIT"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11J71", "11B75"]
+
+sources:
+  - title: "Subexponential height for checking the Lonely Runner Conjecture"
+    authors: ["Alejandro Alvarez"]
+    type: "paper"
+    relationship: "formalizes"
+    location: "Unpublished research draft, December 2026, Theorem 1.1, Propositions 1.3 and 1.4 and the large-count integer part of Corollary 1.2"
+    note: "The argument and the Lean proofs were developed with Claude and Codex. The reviewed source archive is identified in PROVENANCE.md. The finite test keeps the below-onset cases as hypotheses."
+  - title: "An explicit universal lonely runner gap of 2^(-117) and a machine-checked proof in Lean 4"
+    authors: ["Ali Uyar"]
+    id: "https://aliuyar.dev/math/lonely-runner-universal-gap/"
+    type: "other"
+    relationship: "adapts"
+    location: "Measure theorem, LonelyRunner.lonely_runner_uncovered_measure"
+    note: "The measure result is proved from the included port and used via dilation in the majority argument."
+  - title: "Improved rank bounds for design matrices and a new proof of Kelly's theorem"
+    authors: ["Zeev Dvir", "Shubhangi Saraf", "Avi Wigderson"]
+    id: "https://arxiv.org/abs/1211.0330"
+    type: "paper"
+    relationship: "background"
+    location: "Corollary 1.4"
+    note: "The special rank bound needed here is proved in Height.Task3."
+  - title: "Poly-logarithmic independence fools AC0 circuits"
+    authors: ["Mark Braverman"]
+    id: "https://www.cs.utoronto.ca/~mbraverm/Papers/FoolAC0v7.pdf"
+    type: "paper"
+    relationship: "background"
+    location: "Main theorem"
+    note: "The manuscript uses the depth-two specialization. The Lean proof instead uses a Boolean sandwich via Bazzi and Razborov."
+  - title: "Linearly exponential checking is enough for the lonely runner conjecture and some of its variants"
+    authors: ["R. D. Malikiosis", "F. Santos", "M. Schymura"]
+    id: "https://doi.org/10.1017/fms.2025.10107"
+    type: "paper"
+    relationship: "background"
+    location: "Theorem A"
+    note: "This earlier reduction is used for the small-count portion of the manuscript. The five compared results do not assume it."
+  - title: "Some remarks on the lonely runner conjecture"
+    authors: ["Terence Tao"]
+    id: "https://arxiv.org/abs/1701.02048"
+    type: "paper"
+    relationship: "background"
+    location: "Theorem 1.3"
+    note: "Earlier finite checking result."
+
+related_formalizations:
+  - id: "https://github.com/aliuyar1234/verified-math-bounds/tree/446dcfe64dc98fa6cf2015844a116bbc12b0162e/161-lonely-runner-gap/lean"
+    relationship: "adapts"
+    note: "Ali Uyar's MIT-licensed proof of the uniform measure bound, ported to Lean 4.36."
+  - id: "https://github.com/cslib-community/cslib-frontier/tree/f61f1457a08e0ae33d76abe94d6bc226e7f20bd6"
+    relationship: "adapts"
+    note: "Samuel Schlesinger's Bazzi–Razborov development and its prerequisites."
+  - id: "https://github.com/leanprover/cslib/tree/25276c4f91decbefca686493af028a1319b293a0"
+    relationship: "adapts"
+    note: "Selected modules required by the Boolean approximation, with CSLib Frontier under Apache 2.0."
+
+status:
+  scope: >-
+    Integer speeds and one designated runner at rest. The weak-cover height
+    bound assumes all smaller cases. The majority and descent results do not.
+    The result controls individual speeds. No subexponential running time,
+    usable numerical onset, real-velocity extension, classical small-count
+    cutoff, or proof of the full conjecture is claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "LonelyRunnerHeight.weak_cover_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LonelyRunnerHeight.majority"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LonelyRunnerHeight.descent"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LonelyRunnerHeight.finite_check"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LonelyRunnerHeight.subexponential_cutoff"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Claude Code"
+      tool_setup: "Mathematical work, manuscript, Lean development and review under human direction."
+    - method: "agent"
+      framework: "OpenAI Codex"
+      tool_setup: "Mathematical and Lean development, proof integration, review and preparation of the standalone repository."
+  notes: "Alejandro Alvarez directed this project. Precise attribution of every proof step between Claude and Codex is unavailable."
+
+review:
+  status: "agent-reviewed"
+  notes: "Agents reviewed the source development before this module port. See VERIFICATION.md for the checks on this release. Independent human mathematical review is pending."
+
+fidelity:
+  divergences: >-
+    The formal proof uses a Bazzi–Razborov Boolean sandwich in place of the
+    paper's Braverman argument, and rational margins in the growth theorem.
+    It checks integer speeds only. The finite-test equivalence retains the
+    below-onset cases and uses the dyadic cutoff above onset. The paper's
+    minimum with a classical cutoff is outside the compared statements.

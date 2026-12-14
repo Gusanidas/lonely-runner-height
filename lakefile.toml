@@ -1,0 +1,28 @@
+name = "height"
+version = "1.0.0"
+defaultTargets = ["Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "LonelyRunner"
+
+[[lean_lib]]
+name = "ThreeSpeedInputs"
+roots = ["Pivots", "ThreeSpeed", "Selection", "Directions", "PairTests", "Collisions", "Supply", "ThreeSpeedTheorem", "PrimeRow"]
+
+[[lean_lib]]
+name = "PlaneInputs"
+roots = ["StructuredSubset.FinitePlane", "StructuredSubset.Height.Plane", "StructuredSubset.Height.Grid"]
+
+[[lean_lib]]
+name = "Height"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

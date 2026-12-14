@@ -1,0 +1,215 @@
+--- a/LonelyRunner/Bounds.lean
++++ b/LonelyRunner/Bounds.lean
+@@ -68,6 +68,7 @@
+   obtain ⟨t, ht⟩ := MeasureTheory.nonempty_of_measure_ne_zero hn
+   exact ⟨t, ht.2⟩
+ 
++set_option maxRecDepth 4096 in
+ theorem uncovered_measure_below_two_pow_116 {V : Finset ℕ}
+     (hV : 2 ≤ V.card) (hpos : ∀ v ∈ V, 0 < v) (hcap : V.card < 2^116) :
+     (1 : ℝ) / 2^117 < (volume (uncovered V (1/(2*V.card)))).toReal := by
+@@ -77,6 +78,7 @@
+   have h := finite_range_bound hV hpos hN (x := 1) (by norm_num) (by norm_num) (by norm_num)
+   linarith only [h, show (2:ℝ)/2^117 < 1-1+1/((2:ℝ)^116-1)-16*(1/((2:ℝ)^116-1))^3/6 by norm_num]
+ 
++set_option maxRecDepth 4096 in
+ theorem universal_gap_below_two_pow_117 {V : Finset ℕ}
+     (hV : 2 ≤ V.card) (hpos : ∀ v ∈ V, 0 < v) (hcap : V.card < 2^117) :
+     ∃ t : ℝ, ∀ v ∈ V, (1 + 1/((2:ℝ)^117-1))/(2*V.card) < distZ (v*t) := by
+--- a/LonelyRunner/CellGeometry.lean
++++ b/LonelyRunner/CellGeometry.lean
+@@ -4,6 +4,8 @@
+ import LonelyRunner.ThresholdCoordinates
+ 
+ namespace LonelyRunner
++
++set_option maxRecDepth 16384
+ open MeasureTheory
+ 
+ private theorem slab_height_cast (j : ℕ) : (slabHeightQ j:ℝ)=slabHeightBudget j := by
+--- a/LonelyRunner/Centers.lean
++++ b/LonelyRunner/Centers.lean
+@@ -126,6 +126,7 @@
+   push_cast at h
+   exact_mod_cast (show (256:ℝ)*(hasClosePredecessor V (2^109)).card ≤ V.card by norm_num1; linarith only [h])
+ 
++set_option maxRecDepth 4096 in
+ theorem r3_bounds_of_many_close_predecessors {V : Finset ℕ} (hV : 2 ≤ V.card)
+     (hp : ∀ v ∈ V, 0 < v) (hm : V.card < 256 * (hasClosePredecessor V (2^109)).card) :
+     1/(2:ℝ)^117 < (volume (uncovered V (1/(2*V.card)))).toReal ∧
+--- a/LonelyRunner/ChebyshevBound.lean
++++ b/LonelyRunner/ChebyshevBound.lean
+@@ -84,8 +84,8 @@
+ 
+ /-- The ten-factorial comparison with an explicit square-root remainder. -/
+ theorem psi_mod210 (n : ℕ) : Chebyshev.psi n ≤ (1074/1000:ℝ)*n + 100*Real.sqrt n := by
+-  induction n using Nat.strong_induction_on with
+-  | h n ih =>
++  induction n using Nat.strongRecOn with
++  | ind n ih =>
+     rcases Nat.eq_zero_or_pos n with rfl | hn
+     · simp [Chebyshev.psi]
+     have hb := (psi_band n).trans (combination_bound n hn)
+--- a/LonelyRunner/ChosenCell.lean
++++ b/LonelyRunner/ChosenCell.lean
+@@ -2,6 +2,8 @@
+ import LonelyRunner.SlabBudgets
+ 
+ namespace LonelyRunner
++
++set_option maxRecDepth 16384
+ 
+ theorem chosen_cell_geometry {V W : Finset ℕ} (hn : 0 < V.card) (hp : ∀ u ∈ W,0 < u)
+     {t : ℝ} (ht : 0 < t) (hC : t ≤ 607255/10^6) (hf : certifiedEnvelope t < 1) :
+--- a/LonelyRunner/DenominatorOverflow.lean
++++ b/LonelyRunner/DenominatorOverflow.lean
+@@ -1,6 +1,8 @@
+ import LonelyRunner.OverflowClasses
+ 
+ namespace LonelyRunner
++
++set_option maxRecDepth 4096
+ open Finset
+ 
+ private theorem denominator_budget (T : Finset (ℕ × ℕ))
+--- a/LonelyRunner/DenseContradiction.lean
++++ b/LonelyRunner/DenseContradiction.lean
+@@ -1,6 +1,8 @@
+ import LonelyRunner.DensitySwitch
+ 
+ namespace LonelyRunner
++
++set_option maxRecDepth 4096
+ 
+ private theorem envelope_relative {z : ℝ} (hz : 0 ≤ z) : discardedEnvelope z ≤ (981/1000)*z := by
+   let f (v : ℚ × ℚ) := min ((v.1:ℝ)*z) (v.2:ℝ)
+--- a/LonelyRunner/Dilation.lean
++++ b/LonelyRunner/Dilation.lean
+@@ -7,10 +7,10 @@
+ namespace LonelyRunner
+ 
+ /-- Dilate an interval about its midpoint by a common factor. -/
+-def stretch (s : ℝ) (I : ℝ × ℝ) : Set ℝ :=
++noncomputable def stretch (s : ℝ) (I : ℝ × ℝ) : Set ℝ :=
+   Icc (I.1 - (s-1)*(I.2-I.1)/2) (I.2 + (s-1)*(I.2-I.1)/2)
+ 
+-def intervalCover (F : Finset (ℝ × ℝ)) (s : ℝ) : Set ℝ := ⋃ I ∈ F, stretch s I
++noncomputable def intervalCover (F : Finset (ℝ × ℝ)) (s : ℝ) : Set ℝ := ⋃ I ∈ F, stretch s I
+ 
+ @[simp] theorem stretch_one (I : ℝ × ℝ) : stretch 1 I = Icc I.1 I.2 := by simp [stretch]
+ 
+--- a/LonelyRunner/DivisorStripping.lean
++++ b/LonelyRunner/DivisorStripping.lean
+@@ -8,8 +8,8 @@
+     ∀ n : ℕ, 0 < n → (∃ h, h ∣ n ∧ L < h ∧ h ≤ M) ∨
+       ∃ h, h ∣ n ∧ 0 < h ∧ h ≤ L ∧ ∀ p ∈ (n/h).primeFactors,M < p := by
+   intro n
+-  induction n using Nat.strong_induction_on with
+-  | h n ih =>
++  induction n using Nat.strongRecOn with
++  | ind n ih =>
+     intro hn
+     by_cases h : ∀ p ∈ n.primeFactors,M < p
+     · exact .inr ⟨1,one_dvd _,by decide,hL,by simpa using h⟩
+--- a/LonelyRunner/EnvelopeIntegral.lean
++++ b/LonelyRunner/EnvelopeIntegral.lean
+@@ -2,6 +2,8 @@
+ import LonelyRunner.GridIntegral
+ 
+ namespace LonelyRunner
++
++set_option maxRecDepth 16384
+ open MeasureTheory
+ 
+ noncomputable def certifiedEnvelope := gridEnvelope 2048 ((607255/10^6)/2048) (fun i => (receiptQ i 11:ℝ))
+--- a/LonelyRunner/OverflowClasses.lean
++++ b/LonelyRunner/OverflowClasses.lean
+@@ -2,6 +2,8 @@
+ import LonelyRunner.EulerConstants
+ 
+ namespace LonelyRunner
++
++set_option maxRecDepth 4096
+ open Finset
+ 
+ private theorem stop_exists {m n : ℕ} (hm : m ≤ 2^108) (hn : 2^108 < m*n) :
+--- a/LonelyRunner/Periodization.lean
++++ b/LonelyRunner/Periodization.lean
+@@ -134,7 +134,7 @@
+   let B := I ∩ badTimes V d
+   have hgood : uncovered V d = I \ B := by ext t; simp [uncovered, I, B, badTimes]
+   have heq : volume (Ioc (0:ℝ) 1 ∩ badTimes V d) = volume B :=
+-    measure_congr (Ioc_ae_eq_Icc.inter (Filter.EventuallyEq.rfl : badTimes V d =ᵐ[volume] badTimes V d))
++    measure_congr (Ioc_ae_eq_Icc.inter (show badTimes V d =ᵐ[volume] badTimes V d by rfl))
+   rw [hgood]
+   change _ = 1 - volume.real (I \ B)
+   rw [measureReal_sdiff (show B ⊆ I from inter_subset_left) (measurableSet_Icc.inter (measurable_badTimes V d))
+--- a/LonelyRunner/SelectedGraph.lean
++++ b/LonelyRunner/SelectedGraph.lean
+@@ -5,6 +5,9 @@
+ import LonelyRunner.DenseGraph
+ 
+ namespace LonelyRunner
++
++set_option maxRecDepth 16384
++set_option maxHeartbeats 1500000
+ open MeasureTheory Finset Set
+ 
+ /-- Under failure there is an actual large-prime reference system at a threshold beating
+--- a/LonelyRunner/Sieve.lean
++++ b/LonelyRunner/Sieve.lean
+@@ -20,8 +20,8 @@
+ 
+ theorem chebyshevStep_lower (n : ℕ) :
+     (if 1 ≤ n ∧ n < 6 then (1 : ℤ) else 0) ≤ chebyshevStep n := by
+-  induction n using Nat.strong_induction_on with
+-  | h n ih =>
++  induction n using Nat.strongRecOn with
++  | ind n ih =>
+     by_cases hn : n < 210
+     · exact chebyshevStep_residues ⟨n, hn⟩
+     · let m := n - 210
+--- a/LonelyRunner/SmoothRemainders.lean
++++ b/LonelyRunner/SmoothRemainders.lean
+@@ -87,7 +87,14 @@
+     rw [H]; field_simp [hpos'.ne']
+   calc
+     _ = ∑ z : T,Real.sqrt (z.val.1.minFac:ℝ)/Real.sqrt ((z.val.1:ℝ)*z.val.2) := (Finset.sum_attach T _).symm
+-    _ ≤ _ := (Finset.sum_le_sum (s := (Finset.univ:Finset T)) (fun z _ => (W z).ge)).trans H
++    _ ≤ _ := by
++      refine le_trans (Finset.sum_le_sum ?_) H
++      intro z _
++      rw [← W z]
++      apply le_of_eq
++      refine Finset.prod_congr rfl ?_
++      intro i _
++      by_cases hi : i = pivot z <;> simp [hi]
+ 
+ /-- The companion charge when only a denominator remainder survives. -/
+ theorem one_sided_smooth_overflow (P T : Finset ℕ) (hP : ∀ p ∈ P,p.Prime)
+@@ -123,6 +130,13 @@
+     rw [H]; field_simp [hpos'.ne']
+   calc
+     _ = ∑ n : T,Real.sqrt (n.val.minFac:ℝ)/Real.sqrt (n.val:ℝ) := (Finset.sum_attach T _).symm
+-    _ ≤ _ := (Finset.sum_le_sum (s := (Finset.univ:Finset T)) (fun n _ => (W n).ge)).trans H
++    _ ≤ _ := by
++      refine le_trans (Finset.sum_le_sum ?_) H
++      intro n _
++      rw [← W n]
++      apply le_of_eq
++      refine Finset.prod_congr rfl ?_
++      intro i _
++      by_cases hi : i = pivot n <;> simp [hi]
+ 
+ end LonelyRunner
+--- a/LonelyRunner/Universal.lean
++++ b/LonelyRunner/Universal.lean
+@@ -3,6 +3,8 @@
+ import LonelyRunner.ChosenCell
+ 
+ namespace LonelyRunner
++
++set_option maxRecDepth 16384
+ open MeasureTheory
+ 
+ /-- Universal measure gain for every finite set of at least two distinct positive speeds. -/

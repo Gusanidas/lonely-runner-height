@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LonelyRunnerHeight.weak_cover_bound",
+    "LonelyRunnerHeight.majority",
+    "LonelyRunnerHeight.descent",
+    "LonelyRunnerHeight.finite_check",
+    "LonelyRunnerHeight.subexponential_cutoff"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

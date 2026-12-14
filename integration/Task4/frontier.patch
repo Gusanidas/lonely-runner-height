@@ -1,0 +1,81 @@
+--- a/CslibFrontier/Foundations/BooleanAnalysis/Fourier.lean
++++ b/CslibFrontier/Foundations/BooleanAnalysis/Fourier.lean
+@@ -245,7 +245,7 @@
+   classical
+   refine ⟨fun h => ?_, ?_⟩
+   · by_contra hS
+-    obtain ⟨i, hi⟩ := ne_empty_iff_nonempty.1 hS
++    obtain ⟨i, hi⟩ := nonempty_iff_ne_empty.2 hS
+     have h' := DFunLike.congr_fun h (Function.update (0 : ι → Bool) i true)
+     rw [coe_chiChar, chi_update_of_mem hi, chi_zero, AddChar.zero_apply] at h'
+     norm_num at h'
+--- a/CslibFrontier/Foundations/BooleanAnalysis/Influence.lean
++++ b/CslibFrontier/Foundations/BooleanAnalysis/Influence.lean
+@@ -323,7 +323,7 @@
+   refine sum_le_sum fun S _ => ?_
+   split_ifs with hS
+   · exact le_mul_of_one_le_left (sq_nonneg _)
+-      (Nat.one_le_cast.2 (card_pos.2 (ne_empty_iff_nonempty.1 hS)))
++      (Nat.one_le_cast.2 (card_pos.2 (nonempty_iff_ne_empty.2 hS)))
+   · exact mul_nonneg (Nat.cast_nonneg _) (sq_nonneg _)
+ 
+ /-- The total influence is at most the number of coordinates times the mean square. -/
+--- a/CslibFrontier/Foundations/Data/List/EraseDups.lean
++++ b/CslibFrontier/Foundations/Data/List/EraseDups.lean
+@@ -12,51 +12,20 @@
+ public import Mathlib.Data.Finset.Card
+ import Mathlib.Data.List.Find
+ 
+-/-!
+-# Erasing duplicates, keeping first occurrences
+-
+-Core `List.eraseDups` keeps the first occurrence of each entry, in order, and core proves that it
+-keeps every entry (`List.mem_eraseDups`); Batteries proves that the result is a duplicate-free
+-sublist (`List.eraseDups_sublist`, `List.nodup_eraseDups`). This file adds that it fixes exactly
+-the duplicate-free lists, and that its length is the number of distinct entries.
+-
+-## Main results
+-
+-* `List.eraseDups_eq_self`: `eraseDups` fixes exactly the duplicate-free lists.
+-* `List.find?_eraseDups`: the first entry satisfying a predicate is that of the list.
+-* `List.eraseDups_eq_map_fst_filter_zipIdx`: keeping the positions returned by `idxOf`.
+-* `List.toFinset_eraseDups`, `List.length_eraseDups`.
+--/
+-
+ public section
+ 
+ namespace List
+-
+ variable {α : Type*}
+ 
+-/-- `eraseDups` fixes exactly the duplicate-free lists. -/
+-theorem eraseDups_eq_self [BEq α] [LawfulBEq α] {l : List α} : l.eraseDups = l ↔ l.Nodup := by
+-  refine ⟨fun h => h ▸ nodup_eraseDups, fun h => ?_⟩
+-  have hp := (List.perm_ext_iff_of_nodup nodup_eraseDups h).mpr fun _ => List.mem_eraseDups
+-  exact eraseDups_sublist.eq_of_length hp.length_eq
+-
+-/-- `eraseDups` keeps first occurrences, so its first entry satisfying `p` is that of the list. -/
+-theorem find?_eraseDups [BEq α] [LawfulBEq α] (p : α → Bool) (l : List α) :
+-    l.eraseDups.find? p = l.find? p := by
++/-- Backport of the duplicate-freeness lemma missing on Lean 4.36. -/
++theorem nodup_eraseDups [BEq α] [LawfulBEq α] {l : List α} : l.eraseDups.Nodup := by
+   induction l using (measure List.length).wf.induction
+   rename_i l ih
+   cases l with
+-  | nil => rfl
++  | nil => exact nodup_nil
+   | cons a l =>
+-    rw [eraseDups_cons, find?_cons, find?_cons]
+-    cases hp : p a with
+-    | true => rfl
+-    | false =>
+-      rw [ih _ (Nat.lt_succ_of_le (length_filter_le _ _)), find?_filter]
+-      refine find?_congr rfl fun x _ => ?_
+-      by_cases hx : x = a
+-      · subst hx; simp [hp]
+-      · simp [hx]
++    rw [eraseDups_cons, nodup_cons]
++    exact ⟨by simp, ih _ (Nat.lt_succ_of_le (length_filter_le _ _))⟩
+ 
+ /-- Filtering the indexed entries to their first positions computes `eraseDups`. -/
+ theorem eraseDups_eq_map_fst_filter_zipIdx [BEq α] [LawfulBEq α] (l : List α) :
