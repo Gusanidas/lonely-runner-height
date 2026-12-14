@@ -1,6 +1,6 @@
 # Subexponential height for checking the integer Lonely Runner Conjecture
 
-Alejandro Alvarez directed this work with AI assistance from Claude and Codex in the mathematics, Lean proofs and text. The work awaits independent mathematical review.
+**AI-assisted work.** Claude (Anthropic) and Codex (OpenAI) contributed to the mathematics, Lean proofs and text under Alejandro Alvarez's direction. The work awaits independent mathematical review.
 
 For large runner counts, it suffices to check a bounded set of integer speeds once all smaller counts are known. The logarithm of the speed cutoff is $O(N^{2/3}\log^{4/3}(2N))=o(N)$. The cutoff bounds **each primitive speed**. The number of sets to search can still be enormous, and the explicit starting count is far beyond reach.
 

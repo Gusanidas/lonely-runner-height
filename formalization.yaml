@@ -4,6 +4,7 @@ version: "v0.4"
 project:
   name: "Subexponential height for checking the integer Lonely Runner Conjecture"
   description: >-
+    AI-assisted work by Claude and Codex, directed by Alejandro Alvarez.
     With one of N runners at rest, take N-1 distinct positive integer speeds.
     A weak cover means that at each time at least one runner is within 1/N
     of the stationary runner, allowing equality. For all sufficiently large N,
@@ -13,8 +14,7 @@ project:
     covers and a descent theorem for strict failures. We prove the equivalence
     with finite tests above an explicit onset, retaining the smaller cases
     below it, and prove the subexponential rate for the individual speed
-    cutoff. The onset is too large for practical computation. Alejandro
-    Alvarez directed this work with AI assistance from Claude and Codex.
+    cutoff. The onset is too large for practical computation.
   authors: ["Alejandro Alvarez"]
   responsible_maintainers: ["Alejandro Alvarez"]
   license: "MIT"

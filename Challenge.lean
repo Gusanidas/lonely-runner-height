@@ -5,7 +5,7 @@ public import Mathlib
 /-!
 # Subexponential height in the integer Lonely Runner problem
 
-Alejandro Alvarez directed this work with AI assistance from Claude and Codex.
+AI-assisted work by Claude and Codex, directed by Alejandro Alvarez.
 The formal statements and proofs have undergone agent review. Human review is pending.
 
 Count a stationary observer among the N runners. A weak cover includes the equality
